@@ -27,6 +27,20 @@ public partial class MainWindow : Window
     {
         string numeroDigitado = tbNumeroEscolhido.Text;
         int numeroDigitadoConvertido = Convert.ToInt32(numeroDigitado);
+        try
+        {
+            numeroDigitadoConvertido = Convert.ToInt32(numeroDigitado);
+        }
+
+        catch (FormatException)
+        {
+            MessageBox.Show(" O caracter digitado nao aceito");
+        }
+        catch (OverflowException)
+        {
+            MessageBox.Show("Numero digitado tem que ser entre 0 e 10");
+            return;
+        }
 
         if (numeroDigitadoConvertido < 0 || numeroDigitadoConvertido > 10)
         {
@@ -46,7 +60,6 @@ public partial class MainWindow : Window
         } while (numeroEscolhidoMaquina != numeroDigitadoConvertido);
 
         MessageBox.Show($"O comuputador sorteou {contador} vezes");
-
     }
 
     private void QuandoEnterPressionado(object sender, KeyEventArgs e)
@@ -57,6 +70,3 @@ public partial class MainWindow : Window
         }
     }
 }
-
- 
-  
